@@ -1,0 +1,30 @@
+{
+  "name": "streamsphere-monorepo",
+  "version": "1.0.0",
+  "description": "StreamSphere: Video Content, Playback Entitlements & Subscription Platform",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm.cmd --prefix backend run dev",
+    "dev:frontend": "npm.cmd --prefix frontend run dev",
+    "build:backend": "npm.cmd --prefix backend run build",
+    "build:frontend": "npm.cmd --prefix frontend run build",
+    "test:backend": "npm.cmd --prefix backend test",
+    "test:python": "pytest media-service/tests",
+    "test:all": "npm.cmd run test:backend",
+    "lint": "npm.cmd --prefix backend run lint && npm.cmd --prefix frontend run lint"
+  },
+  "keywords": [
+    "streaming",
+    "ott",
+    "video-on-demand",
+    "playback-entitlements",
+    "hls",
+    "transcoding"
+  ],
+  "author": "StreamSphere Engineering Team",
+  "license": "UNLICENSED"
+}
