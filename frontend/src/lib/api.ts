@@ -1,4 +1,13 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+export function getApiBaseUrl(): string {
+  if (typeof window !== 'undefined') {
+    if ((window as any).__STREAMSPHERE_API_URL__) {
+      return (window as any).__STREAMSPHERE_API_URL__;
+    }
+    const host = window.location.hostname || 'localhost';
+    return process.env.NEXT_PUBLIC_API_URL || `http://${host}:5050/api/v1`;
+  }
+  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5050/api/v1';
+}
 
 export async function fetchApi<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = typeof window !== 'undefined' ? localStorage.getItem('streamsphere_token') : null;
@@ -14,7 +23,8 @@ export async function fetchApi<T>(endpoint: string, options: RequestInit = {}): 
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const url = `${API_BASE}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+  const apiBase = getApiBaseUrl();
+  const url = `${apiBase}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
   const res = await fetch(url, { ...options, headers });
   const data = await res.json();
 
